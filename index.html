@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midos Kartalı'nın Gözleri | 50 Soruluk Kitap Sınavı</title>
+<style>
+:root{--ink:#17253a;--muted:#607087;--paper:#f4f7fb;--card:#fff;--accent:#176b87;--accent2:#e8f4f7;--good:#18794e;--goodbg:#e9f7ef;--bad:#b42318;--badbg:#fff0ee;--line:#dbe3ec}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf4f7,#f7f8fc 55%,#f5f0e9);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+main{width:min(900px,94vw);margin:0 auto;padding:28px 0 48px}
+header{text-align:center;margin:10px auto 24px}
+.kicker{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:8px 0}
+.subtitle{font-size:1.05rem;color:var(--muted);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 44px rgba(24,48,74,.09);padding:clamp(20px,4vw,38px)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:var(--accent2);color:var(--accent);font-weight:800;padding:9px 14px;border-radius:999px;font-size:.98rem}
+.score{font-weight:800;font-size:1.05rem}
+.track{height:11px;background:#e9eef3;border-radius:99px;overflow:hidden;margin:12px 0 28px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#176b87,#3aa2a0);transition:width .25s}
+.question{font-size:clamp(1.35rem,3vw,2rem);line-height:1.4;font-weight:800;margin:0 0 24px}
+.answers{display:grid;gap:14px}
+.answer{display:flex;align-items:center;text-align:left;width:100%;min-height:76px;padding:18px 20px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-size:clamp(1.12rem,2.4vw,1.38rem);font-weight:650;line-height:1.35;cursor:pointer;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#f4fbfd;transform:translateY(-1px)}
+.answer:focus-visible,button:focus-visible{outline:4px solid #9bd4e3;outline-offset:2px}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{border-color:var(--good);background:var(--goodbg);color:#125b3b}
+.answer.wrong{border-color:var(--bad);background:var(--badbg);color:#8d1c14}
+.letter{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#edf2f7;margin-right:15px;font-weight:900}
+.feedback{margin-top:22px;padding:20px;border-radius:16px;line-height:1.55;font-size:1.08rem;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--goodbg);border:1px solid #b7e4c9}
+.feedback.bad{background:var(--badbg);border:1px solid #f1c2bc}
+.feedback strong{font-size:1.16rem}
+.explain{margin-top:8px}
+.actions{display:flex;justify-content:flex-end;margin-top:22px}
+.primary{border:0;border-radius:13px;padding:16px 25px;background:var(--accent);color:white;font-size:1.1rem;font-weight:800;cursor:pointer}
+.primary:hover{background:#10566d}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.intro{text-align:center}
+.intro p{font-size:1.1rem;line-height:1.65;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.rule{background:#f5f8fb;border:1px solid var(--line);border-radius:13px;padding:14px;font-weight:700}
+.rule b{display:block;font-size:1.35rem;color:var(--accent);margin-bottom:3px}
+.result{text-align:center}
+.bigscore{font-size:clamp(3rem,10vw,5rem);font-weight:900;color:var(--accent);line-height:1.1;margin:18px 0 4px}
+.resultstats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stat{background:#f4f7fa;border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:120px}
+.stat b{display:block;font-size:1.5rem}
+.note{font-size:.95rem;color:var(--muted);line-height:1.5;margin-top:20px}
+.hidden{display:none!important}
+@media(max-width:560px){main{padding-top:18px}.panel{border-radius:17px}.rules{grid-template-columns:1fr}.answer{min-height:70px;padding:15px}.letter{flex-basis:34px;width:34px;height:34px;margin-right:12px}.actions .primary{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Kitap Okuma Sınavı</div>
+<h1>Midos Kartalı’nın Gözleri</h1>
+<p class="subtitle">Gülten Dayıoğlu · 50 Soruluk Çoktan Seçmeli Sınav</p>
+</header>
+
+<section id="intro" class="panel intro">
+<h2>Sınava hazır mısın?</h2>
+<p>Her ekranda bir soru göreceksin. Üç seçenekten birini seçtiğinde cevabının doğru ya da yanlış olduğu açıklanacak. Açıklamayı okuduktan sonra sonraki soruya geçebilirsin.</p>
+<div class="rules">
+<div class="rule"><b>+10 puan</b>Her doğru cevap</div>
+<div class="rule"><b>−5 puan</b>Her yanlış cevap</div>
+<div class="rule"><b>50 soru</b>Her denemede soru ve seçenek sırası karışır</div>
+<div class="rule"><b>50 puan</b>50 puanın üzerinde değilsen yeniden dene</div>
+</div>
+<p class="note">En yüksek puan 500’dür. Yanlış cevaplar puanını düşürür. Sınav boyunca cevap açıklamalarını dikkatle oku.</p>
+<button class="primary" id="start">Sınava Başla</button>
+</section>
+
+<section id="quiz" class="panel hidden" aria-live="polite">
+<div class="topline">
+<span class="pill" id="counter">Soru 1 / 50</span>
+<span class="score">Puan: <span id="score">0</span></span>
+</div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<h2 class="question" id="question"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status"></div>
+<div class="actions"><button class="primary" id="next" disabled>Sonraki Soru</button></div>
+</section>
+
+<section id="result" class="panel result hidden" aria-live="polite">
+<div class="kicker">Sınav Tamamlandı</div>
+<h2 id="resultTitle">Sonuçların</h2>
+<div class="bigscore"><span id="finalScore">0</span><span style="font-size:1.7rem"> puan</span></div>
+<p class="subtitle">500 üzerinden</p>
+<div class="resultstats">
+<div class="stat"><b id="correctCount">0</b>Doğru</div>
+<div class="stat"><b id="wrongCount">0</b>Yanlış</div>
+<div class="stat"><b id="blankCount">0</b>Boş</div>
+</div>
+<p id="resultMessage"></p>
+<button class="primary" id="retry">Yeniden Sınava Gir</button>
+<p class="note">Puanlama: doğru cevap +10, yanlış cevap −5. Sınav 50 sorudan oluşur.</p>
+</section>
+</main>
+<script>
+const sourceQuestions = [{"question": "Romanın yazarı kimdir?", "options": ["Gülten Dayıoğlu", "Sevim Ak", "Muzaffer İzgü"], "answer": 0, "explanation": "Kitabın kapağında ve iç sayfasında yazar olarak Gülten Dayıoğlu belirtilir."}, {"question": "Romanın başlangıcında Kızıl Teke hangi limana girer?", "options": ["İskenderiye Limanı", "Bodrum Yat Limanı", "New York Limanı"], "answer": 1, "explanation": "Giriş bölümünde Kızıl Teke'nin Bodrum Yat Limanı'na girişi büyük bir merak ve coşkuyla karşılanır."}, {"question": "Kızıl Teke'nin burnunda ne bulunur?", "options": ["Gümüş bir yunus", "Kanatlı bir kartal", "Altın boynuzlu bir teke başı"], "answer": 2, "explanation": "Teknenin en dikkat çekici süsü, burnundaki altın boynuzlu iri teke başıdır."}, {"question": "Kızıl Teke'nin gövdesi ve yelkenleri hangi renktedir?", "options": ["Kırmızı", "Mavi", "Beyaz"], "answer": 0, "explanation": "Tekne günbatımındaki kızıl renge boyanmıştır; yelkenleri de kırmızıdır."}, {"question": "Kızıl Teke, Bodrum'dan sonra nereye demir atar?", "options": ["Marmaris Koyu'na", "Diklik Bükü'ndeki Midos Koyu'na", "Gökova'nın içlerine"], "answer": 1, "explanation": "Tekne, Bodrum'dan ayrıldıktan sonra Diklik Bükü'nde bulunan Midos Koyu'na gider."}, {"question": "Midos Koyu'nun kayalıkları uzaktan neye benzer?", "options": ["Bir aslan başına", "Bir gemi pruvasına", "Bir kartal başına"], "answer": 2, "explanation": "Doğu yamacındaki sarp kayalar, özellikle denizden bakıldığında kartal başını andırır."}, {"question": "Kızıl Teke'dekiler Midos Koyu'nda neden fırtınayı bekler?", "options": ["Diğer teknelerin ve meraklıların koydan ayrılması için", "Balık avlamak için", "Yatın motorunu soğutmak için"], "answer": 0, "explanation": "Fırtına çıkınca diğer yatlar ve köylüler koydan uzaklaşır; böylece Kızıl Teke çevresinde yalnız kalır."}, {"question": "Kızıl saçlı kaptan, arkadaşlarına kaç gün içinde dönmezse kendisini aramalarını söyler?", "options": ["Bir gün", "Üç gün", "Bir hafta"], "answer": 1, "explanation": "Kaptan, üç günün sonunda dönmezse arkadaşlarının ardını aramasını ister."}, {"question": "Kaptan, Midos kayalıklarına giderken hangi donanımları da yanına alır?", "options": ["Kayak ve kamp malzemeleri", "Fotoğraf makinesi ve dürbün", "Dalış takımları ve oksijen tüpleri"], "answer": 2, "explanation": "Hazırlık listesinde dalış takımları, oksijen tüpleri, denizaltı fenerleri ve tırmanış malzemeleri bulunur."}, {"question": "Âdem'i kaçırmak için onunla arkadaşlık kuran kişi kimdir?", "options": ["Chris", "Ari Dayı", "Kosta Kaptan"], "answer": 0, "explanation": "Chris, Arthur'ların planı doğrultusunda Âdem'le dostluk kurar ve kaçırılmasında rol alır."}, {"question": "Âdem kaçırıldığında hangi teknede tutulur?", "options": ["Kızıl Teke", "Suzibell", "Kosta Kaptan'ın yük gemisi"], "answer": 1, "explanation": "Âdem, elleri ve ayakları bağlı biçimde Suzibell adlı teknenin başaltında tutulur."}, {"question": "Bay ve Bayan Arthur'un gerçek işi nedir?", "options": ["Deniz ticareti yapmak", "Gazetecilik yapmak", "Tarihî eser kaçakçılığı örgütünü yönetmek"], "answer": 2, "explanation": "Arthur çifti arkeolog görünümünün yanı sıra uluslararası tarihî eser kaçakçılığı örgütünün kurucusu ve beynidir."}, {"question": "Arthur'lar Âdem'in hangi bilgisini ele geçirmek ister?", "options": ["Midos Mezar Tünellerine götürebilecek ipuçlarını", "Kosta Kaptan'ın adresini", "Kızıl Teke'nin yapım planlarını"], "answer": 0, "explanation": "Âdem'in Midos Mezar Tünellerini bulmaya ant içtiğini öğrenen Arthur'lar onun önemli ipuçları bildiğine inanır."}, {"question": "Chris, Arthur'larla gerçekte nasıl bir bağ içindedir?", "options": ["Arthur'ların öz oğludur", "Örgütteki arkeologlardan birinin oğludur", "Âdem'in kuzenidir"], "answer": 1, "explanation": "Kitapta Chris'in Arthur'ların evlatlığı olmadığı, örgütteki arkeologlardan birinin oğlu olduğu açıklanır."}, {"question": "Âdem, Arthur'ların sorgusunda neden yuvanın yerini hemen söylemez?", "options": ["Yeri gerçekten unuttuğu için", "Onlarla anlaşma yaptığı için", "Zaman kazanıp kaçış yolu aradığı için"], "answer": 2, "explanation": "Âdem, düşmanlarını oyalayarak kaçmak için fırsat yaratmaya çalışır."}, {"question": "Âdem, Suzibell'den kaçarken kendisini denize atmadan önce ne giyer?", "options": ["Can yeleği", "Dalış elbisesi", "Kaptan üniforması"], "answer": 0, "explanation": "Pijamasının altına can yeleğini giyer ve battaniyeye sarılarak güverteye çıkar."}, {"question": "Âdem denizden çıktıktan sonra hangi ülkede kıyıya vurur?", "options": ["Mısır", "Yunanistan", "Türkiye"], "answer": 1, "explanation": "Âdem kendine geldiğinde Yunanistan kıyısında bir kumsaldadır."}, {"question": "Âdem, Yunanistan'daki yetimhanede kiminle arkadaş olur?", "options": ["Chris", "Sarah", "Al"], "answer": 2, "explanation": "Yetimhanede Al ile tanışır; ikisi de ailelerinden ayrı ve mutsuzdur."}, {"question": "Al'ın ailesini kaybetmesine ne sebep olmuştur?", "options": ["Deprem", "Yangın", "Deniz kazası"], "answer": 0, "explanation": "Al, ailesini depremde yitirmiştir; hayatta kalan tek yakını dayısı Ari'dir."}, {"question": "Al'ın dayısının adı nedir?", "options": ["Kosta", "Ari", "Melvin"], "answer": 1, "explanation": "Al'ın dayısı Ari Dayı'dır; çocukların yetimhaneden kurtulmasına yardım eder."}, {"question": "Ari Dayı, Âdem ve Al'ın gemiye alınması için kiminle konuşur?", "options": ["Bay Arthur", "Yargıç Melvin", "Kosta Kaptan"], "answer": 2, "explanation": "Ari Dayı, çalıştığı geminin kaptanı Kosta Kaptan'dan iki genci gemiye almasını ister."}, {"question": "Âdem ve Al, İskenderiye Limanı'ndan kaçarken hangi yükün arasına saklanır?", "options": ["Tavuk kafeslerinin", "Pamuk balyalarının", "Meyve kasalarının"], "answer": 0, "explanation": "Kosta Kaptan'ın gemisinden yüzlerce tavuk kafesi indirilirken çocuklar kafeslerin arasına saklanarak kaçar."}, {"question": "Âdem Mısır'da kızıl saçlarını neden takkeyle örter?", "options": ["Güneşten korunmak için", "Arthur'ların adamlarının onu tanımasını zorlaştırmak için", "Bir gelenek olduğu için"], "answer": 1, "explanation": "Kızıl saçları Âdem'i ele verebilecek belirgin bir özelliktir; takkeyle saçlarını gizler."}, {"question": "Âdem ve Al, Mısır'da geçici olarak nerede çalışır?", "options": ["Bir müzede", "Bir tersanede", "Bir tavuk çiftliğinde"], "answer": 2, "explanation": "Çiftlik sahibi onlara iş verir; tavukların bakımı, beslenmesi ve yumurta toplama işlerini üstlenirler."}, {"question": "Âdem ile Al'ın çiftlikten ayrılmasına hangi olay yol açar?", "options": ["Tavuk vebası salgını", "Büyük bir sel", "Çiftliğin satılması"], "answer": 0, "explanation": "Tavuk vebası salgını çiftliğin tavuk bölümünün kapatılmasına ve çocukların işsiz kalmasına neden olur."}, {"question": "Âdem'in çocukluğundan beri istediği meslek/eğitim alanı nedir?", "options": ["Gazetecilik", "Arkeoloji", "Deniz mühendisliği"], "answer": 1, "explanation": "Âdem, Midos tarihine ve eski uygarlıklara duyduğu ilgi nedeniyle arkeoloji öğrenimi görmek ister."}, {"question": "Al hangi alanda öğrenim görmeyi amaçlar?", "options": ["Tıp", "Hukuk", "Bilgisayar mühendisliği"], "answer": 2, "explanation": "Âdem arkeolojiyi seçerken Al bilgisayar mühendisliğini amaçlar."}, {"question": "Al'ın geliştirdiği özel bilgisayarın adı nedir?", "options": ["KAMA", "SUZİ", "MİDOS"], "answer": 0, "explanation": "KAMA, Al'ın geliştirdiği; bilgi işleyebilen, iletişim kurabilen ve kapalı ağlara erişebilen bilgisayardır."}, {"question": "Âdem, Arthur'ların kimliğini yeniden nasıl hatırlar?", "options": ["Eski bir haritayı görünce", "Bir dergide fotoğraflarını görünce", "Bir liman görevlisinden duyunca"], "answer": 1, "explanation": "Arthur çiftinin Nepal'deki tutsaklık serüvenini anlatan dergideki fotoğrafları Âdem'in belleğini canlandırır."}, {"question": "Âdem, Al ve Sarah'ın Arthur'ların örgütüne karşı mücadelesinde KAMA'nın temel katkısı nedir?", "options": ["Yatın motorunu yönetmek", "Denizaltı tünellerini çizmek", "Örgütün gizli bilgisayar ağına girip bilgi sağlamak"], "answer": 2, "explanation": "KAMA, örgütün kapalı devre bilgisayar ağına erişerek gizli belgeleri, raporları ve soygun planlarını gençlere ulaştırır."}, {"question": "Machu Picchu soygunu hangi ülkede planlanır?", "options": ["Mısır", "Peru", "Yunanistan"], "answer": 1, "explanation": "Machu Picchu, Peru'dadır; Arthur'ların örgütü burada İnka eserlerini çalmayı planlar."}, {"question": "Machu Picchu kazılarında hangi uygarlığa ait değerli eserler bulunması beklenir?", "options": ["Midos", "Roma", "İnka"], "answer": 2, "explanation": "Kazıdan İnka uygarlığına ait değerli eserlerin çıkacağı düşünülür."}, {"question": "Âdem ve arkadaşları Machu Picchu yakınlarında hangi kente yerleşir?", "options": ["Cusco (Kusko)", "Lima", "Kahire"], "answer": 0, "explanation": "Gençler, Machu Picchu eteğindeki Cusco kentine yerleşerek Al'dan gelecek bilgileri bekler."}, {"question": "Machu Picchu soygununda örgütün hırsızlık düzenini açığa çıkarmak için Chris ne yapar?", "options": ["Helikopteri kullanır", "Sarışın örgüt elemanının fotoğraflarını çeker", "Sandığı Lima'ya taşır"], "answer": 1, "explanation": "Chris, altın heykelleri gizlice toprağa gömen örgüt elemanını fotoğraflayarak suç dosyası için kanıt toplar."}, {"question": "Âdem ve arkadaşlarının hazırladığı yatın adı neden Kızıl Teke olur?", "options": ["Yatın motoru kırmızı olduğu için", "Kosta Kaptan'ın eski teknesinin adı olduğu için", "Âdem'e çocukken çevikliği ve kızıl saçları nedeniyle takılan lakap olduğu için"], "answer": 2, "explanation": "Köylüler Âdem'e dağlara keçi gibi tırmanması ve kızıl saçları nedeniyle Kızıl Teke der; yatın adı bu anıya dayanır."}, {"question": "Kızıl Teke'nin elektronik donanımını kim üstlenir?", "options": ["Al", "Chris", "Ari Dayı"], "answer": 0, "explanation": "Al, teknenin elektronik donanımını, KAMA'nın benzerini ve denge sistemini tasarlar."}, {"question": "Kızıl Teke'nin kaptanlığını kim üstlenir?", "options": ["Sarah", "Âdem", "Kosta Kaptan"], "answer": 1, "explanation": "Gençler denizcilik eğitimleri alır; kaptanlığı Âdem üstlenir."}, {"question": "Ari Dayı, Kızıl Teke'nin yapım aşamasında gençlerle nerede karşılaşır?", "options": ["Bodrum'da", "New York'ta", "Tahiti'deki tersanede"], "answer": 2, "explanation": "Ari Dayı, Tahiti'deki tersanede işçi olarak çalışırken gençleri görür ve onlarla yeniden buluşur."}, {"question": "Kosta Kaptan'ın Guadeloupe'ta başına gelen talihsizliğin nedeni nedir?", "options": ["Nükleer atık yüklü varilleri bilmeden taşıması ve oyuna getirilmesi", "Teknesinin fırtınada batması", "Arthur'ların yatını çalması"], "answer": 0, "explanation": "Kosta Kaptan, nükleer atık taşıdığını bilmediği variller yüzünden suçlanır; cezaevine girer ve kazada bir ayağını kaybeder."}, {"question": "Kızıl Teke'nin denize indirilişinde ipi kim keser?", "options": ["Al", "Sarah", "Chris"], "answer": 1, "explanation": "Tekneyi kızağa bağlayan ipi, bir sabah güneş doğarken Sarah keser."}, {"question": "Kızıl Teke'nin resmî mülkiyetinde tekne sahibi olarak kimin adı görünür?", "options": ["Âdem", "Yargıç Melvin", "KAMA"], "answer": 2, "explanation": "Gençler kimliklerini gizlemek için teknenin mülkiyet işlemlerinde sahibi KAMA olarak gösterir."}, {"question": "Âdem, Midos Mezar Tünellerine ulaşmak için son aşamada hangi yolu kullanır?", "options": ["Deniz altındaki gizli geçitten dalar", "Dağın tepesinden paraşütle iner", "Eski bir kuyudan girer"], "answer": 0, "explanation": "Âdem çocukluğunda ahtapot avladığı gizli koyları hatırlar ve oksijen tüpleriyle deniz altından ilerler."}, {"question": "Midos tünelindeki oda sayısı kaçtır?", "options": ["40", "41", "42"], "answer": 1, "explanation": "Âdem kayalara oyulmuş toplam kırk bir oda bulur; bunların kırkı kral mezarlarıyla ilişkilidir."}, {"question": "Kırk birinci odanın kapısını diğerlerinden ayıran özellik nedir?", "options": ["Altından yapılmış olması", "Üzerinde hiç yazı bulunmaması", "Kapı tokmağının olmaması"], "answer": 2, "explanation": "İlk kırk kapıda kanatları açık tunç kartal tokmakları vardır; kırk birinci kapı tokmaksızdır."}, {"question": "Midosların eski müze odaları nasıl kullanılırmış?", "options": ["Kralın ölüm yıldönümünde yılda bir kez açılırmış", "Her gün halka açık tutulurmuş", "Yalnızca yabancı tüccarlara gösterilirmiş"], "answer": 0, "explanation": "Midos kralı öldüğünde eserler onun adına yeraltındaki müze odasına konur; oda ölüm yıldönümünde yılda bir kez açılırmış."}, {"question": "Kırk birinci kapı yazıtına göre Âdem hangi işareti taşır?", "options": ["Mavi gözleri", "Kızıl yelesi/kızıl saçları", "Altın bir yüzüğü"], "answer": 1, "explanation": "Yazıtta mezarları bulacak kişinin 'kızıl yeleli bir Âdemoğlu' olduğu söylenir; bu Âdem'in kızıl saçlarıyla ilişkilendirilir."}, {"question": "Yazıt, Âdem'in kırk birinci kapı konusunda ne yapmasını söyler?", "options": ["Kapıyı hemen açmasını", "Kapıyı başkalarına açtırmasını", "Kırk odanın kapılarını açmasını, kırk birinciyi açmamasını"], "answer": 2, "explanation": "Yazıt kırk odanın insanlığa açılmasını ister; kırk birinci kapının ise zamanı gelince kendiliğinden açılacağını bildirir."}, {"question": "Âdem, yazıtta geçen 'yedi bela' ifadesini kendi yaşamında nasıl açıklar?", "options": ["Yedi büyük tehlikeden kurtulmuş olmasıyla", "Yedi ülkeyi yönetmiş olmasıyla", "Yedi kez arkeoloji ödülü almasıyla"], "answer": 0, "explanation": "Âdem; Suzibell'den kaçış, yetimhaneden kurtuluş, İskenderiye'deki kaçış ve başka tehlikeleri sayarak yedi belayı açıklar."}, {"question": "Midos tünelleri ve müze odaları açıldıktan sonra dünya devletleri hangi kararı alır?", "options": ["Tüm kazıları durdurma", "Müzelerine yabancı eser almama ve eserleri geri verme", "Tarihî eserleri özel koleksiyonlara satma"], "answer": 1, "explanation": "Gezginlerin görüşleri ve Midos örneği sonrasında ülkeler yabancı eserleri müzelerine almama ve mevcut eserleri gerçek sahiplerine iade etme yönünde karar alır."}, {"question": "Romanın sonunda kırk birinci kapının akıbeti nedir?", "options": ["Açılır ve içinden bir kral çıkar", "Arthur'lar tarafından kırılır", "Kapalı kalır; gizemi çözümsüz sürer"], "answer": 2, "explanation": "Roman, kırk birinci kapının açılmadığını ve gizeminin sürdüğünü belirterek sona erer."}];
+let questions=[], index=0, score=0, correct=0, wrong=0, answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startExam(){
+ questions=shuffle(sourceQuestions).map(q=>{const opts=q.options.map((text,i)=>({text,correct:i===q.answer}));return {...q,shuffled:shuffle(opts)};});
+ index=0;score=0;correct=0;wrong=0;answered=false;
+ $('intro').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
+ renderQuestion();
+}
+function renderQuestion(){
+ answered=false;const q=questions[index];
+ $('counter').textContent=`Soru ${index+1} / 50`;
+ $('score').textContent=score;
+ $('progress').style.width=`${index/50*100}%`;
+ $('question').textContent=q.question;
+ $('answers').innerHTML='';
+ $('feedback').className='feedback';$('feedback').innerHTML='';
+ $('next').disabled=true;$('next').textContent=index===49?'Sınavı Bitir':'Sonraki Soru';
+ q.shuffled.forEach((opt,i)=>{
+  const b=document.createElement('button');b.className='answer';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=['A','B','C'][i];
+  const t=document.createElement('span');t.textContent=opt.text;
+  b.append(letter,t);b.addEventListener('click',()=>choose(i));$('answers').appendChild(b);
+ });
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const q=questions[index], selected=q.shuffled[choice], buttons=[...$('answers').children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(q.shuffled[i].correct)b.classList.add('correct');});
+ const f=$('feedback');
+ if(selected.correct){score+=10;correct++;f.className='feedback show good';f.innerHTML='<strong>✓ Doğru cevap! +10 puan</strong>';}
+ else{score-=5;wrong++;buttons[choice].classList.add('wrong');f.className='feedback show bad';f.innerHTML='<strong>✗ Yanlış cevap! −5 puan</strong><div class="explain"><b>Doğru cevap:</b> '+escapeHtml(q.shuffled.find(x=>x.correct).text)+'</div>';}
+ const explanation=document.createElement('div');explanation.className='explain';explanation.textContent=q.explanation;f.appendChild(explanation);
+ $('score').textContent=score;$('next').disabled=false;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function nextQuestion(){if(!answered)return;if(index<49){index++;renderQuestion();}else finish();}
+function finish(){
+ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+ $('finalScore').textContent=score;$('correctCount').textContent=correct;$('wrongCount').textContent=wrong;$('blankCount').textContent=50-correct-wrong;
+ const passed=score>50;
+ $('resultTitle').textContent=passed?'Tebrikler!':'Bir kez daha deneyebilirsin.';
+ $('resultMessage').textContent=passed?'50 puanın üzerine çıktın. Kitabı anlama başarını gösterdin!':'Puanın 50’nin üzerinde değil. Konu açıklamalarını gözden geçirip sınavı yeniden çözebilirsin.';
+ $('retry').textContent='Yeniden Sınava Gir';
+}
+$('start').addEventListener('click',startExam);
+$('retry').addEventListener('click',startExam);
+$('next').addEventListener('click',nextQuestion);
+</script>
+</body>
+</html>
